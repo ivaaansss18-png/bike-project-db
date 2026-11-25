@@ -15,4 +15,7 @@ const db = {};
 db.Sequelize = Sequelize;
 db.sequelize = sequelize;
 db.bikecategories = require("./bikecategory.model.js")(sequelize, Sequelize);
+db.bikes = require("./bike.model.js")(sequelize, Sequelize);
+// связи между сущностями
+require("./references.model.js")(db);
 module.exports = db;
