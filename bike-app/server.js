@@ -24,6 +24,12 @@ app.get("/", (req, res) => {
 });
 // routes
 require("./app/routes/bikecategory.routes.js")(app);
+require("./app/routes/bike.routes.js")(app);
+require("./app/routes/customer.routes.js")(app);
+require("./app/routes/tariff.routes.js")(app);
+require("./app/routes/tariffitem.routes.js")(app);
+require("./app/routes/rental.routes.js")(app);
+require("./app/routes/rentalitem.routes.js")(app);
 // set port, listen for requests
 const PORT = process.env.NODE_DOCKER_PORT || 8080;
 app.listen(PORT, () => {
