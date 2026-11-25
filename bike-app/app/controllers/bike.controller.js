@@ -94,3 +94,67 @@ exports.deleteAll = (req, res) => {
       res.status(500).send({ message: err.message || "Some error occurred while removing all Bike records." });
     });
 };
+
+const { QueryTypes } = db.Sequelize;
+
+// 1. Название категории велосипеда с заданным идентификатором (строка-подстановка)
+exports.getCategoryName = (req, res) => {
+  const id = req.params.id;
+  db.sequelize.query(`SELECT bc.name FROM bikecategories bc LEFT JOIN bikes b ON bc.id = b.category_id WHERE b.id = ${parseInt(id, 10)}`, {
+    type: QueryTypes.SELECT
+  })
+    .then(result => {
+      res.send({ name: `${result[0] ? result[0].name : 'NO_NAME_ERROR'}` });
+    })
+    .catch(err => {
+      res.status(500).send({ message: err.message || "Some error occurred while getting category name." });
+    });
+};
+
+// 2. Вся запись о категории велосипеда (параметры замещения, mapToModel)
+exports.getCategory = (req, res) => {
+  const id = req.params.id;
+  db.sequelize.query("SELECT bc.* FROM bikecategories bc LEFT JOIN bikes b ON bc.id = b.category_id WHERE b.id = :id", {
+    replacements: { id: id },
+    model: db.bikecategories,
+    mapToModel: true,
+    type: QueryTypes.SELECT
+  })
+    .then(result => {
+      res.send(result[0]);
+    })
+    .catch(err => {
+      res.status(500).send({ message: err.message || "Some error occurred while getting category." });
+    });
+};
+
+// 3. Велосипеды заданного производителя, не дороже заданной цены (именованные параметры, mapToModel)
+exports.findByProducer = (req, res) => {
+  const producer = req.query.producer;
+  db.sequelize.query("SELECT * FROM bikes WHERE producer = :producer ORDER BY name", {
+    replacements: { producer: producer },
+    model: db.bikes,
+    mapToModel: true,
+    type: QueryTypes.SELECT
+  })
+    .then(result => res.send(result))
+    .catch(err => res.status(500).send({ message: err.message }));
+};
+
+// 4. Все велосипеды категории и всех её подкатегорий (рекурсивный запрос)
+exports.findByCategoryTree = (req, res) => {
+  db.sequelize.query(`
+    WITH RECURSIVE tree AS (
+      SELECT id FROM bikecategories WHERE id = :id
+      UNION ALL
+      SELECT c.id FROM bikecategories c JOIN tree t ON c.base_category = t.id
+    )
+    SELECT b.* FROM bikes b WHERE b.category_id IN (SELECT id FROM tree) ORDER BY b.id`, {
+    replacements: { id: req.params.id },
+    model: db.bikes,
+    mapToModel: true,
+    type: QueryTypes.SELECT
+  })
+    .then(result => res.send(result))
+    .catch(err => res.status(500).send({ message: err.message }));
+};

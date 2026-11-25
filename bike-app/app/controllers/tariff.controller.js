@@ -90,3 +90,21 @@ exports.deleteAll = (req, res) => {
       res.status(500).send({ message: err.message || "Some error occurred while removing all Tariff records." });
     });
 };
+
+const { QueryTypes } = db.Sequelize;
+
+// 5. Цена часа проката велосипеда в заданном тарифном плане (позиционные параметры)
+exports.getPrice = (req, res) => {
+  db.sequelize.query("SELECT price_per_hour FROM tariffitems WHERE tariff_id = ? AND bike_id = ?", {
+    replacements: [req.params.id, req.params.bikeId],
+    type: QueryTypes.SELECT
+  })
+    .then(result => {
+      if (result.length) {
+        res.send({ tariffId: Number(req.params.id), bikeId: Number(req.params.bikeId), pricePerHour: result[0].price_per_hour });
+      } else {
+        res.status(404).send({ message: "Bike is not in the tariff" });
+      }
+    })
+    .catch(err => res.status(500).send({ message: err.message }));
+};

@@ -5,6 +5,8 @@ module.exports = app => {
   router.post("/", tariff.create);
   // Retrieve all records
   router.get("/", tariff.findAll);
+  // Custom queries
+  router.get("/:id/price/:bikeId", tariff.getPrice);
   // Retrieve a single record with id
   router.get("/:id", tariff.findOne);
   // Update a record with id

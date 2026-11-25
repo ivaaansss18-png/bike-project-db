@@ -5,6 +5,9 @@ module.exports = app => {
   router.post("/", rental.create);
   // Retrieve all records
   router.get("/", rental.findAll);
+  // Custom queries
+  router.get("/overdue", rental.findOverdue);
+  router.get("/:id/cost", rental.getCost);
   // Retrieve a single record with id
   router.get("/:id", rental.findOne);
   // Update a record with id
