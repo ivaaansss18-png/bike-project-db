@@ -19,6 +19,7 @@ db.bikes = require("./bike.model.js")(sequelize, Sequelize);
 db.tariffs = require("./tariff.model.js")(sequelize, Sequelize);
 db.tariffitems = require("./tariffitem.model.js")(sequelize, Sequelize);
 db.customers = require("./customer.model.js")(sequelize, Sequelize);
+db.rentals = require("./rental.model.js")(sequelize, Sequelize);
 // связи между сущностями
 require("./references.model.js")(db);
 module.exports = db;

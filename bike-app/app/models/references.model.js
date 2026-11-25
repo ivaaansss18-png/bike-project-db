@@ -12,4 +12,9 @@ module.exports = (db) => {
   db.tariffitems.belongsTo(db.tariffs, { foreignKey: { name: "tariffId", allowNull: false } });
   db.bikes.hasMany(db.tariffitems, { foreignKey: { name: "bikeId", allowNull: false }, onDelete: "RESTRICT" });
   db.tariffitems.belongsTo(db.bikes, { foreignKey: { name: "bikeId", allowNull: false } });
+  // Клиент (1) -> Прокат (N); Тарифный план (1) -> Прокат (N)
+  db.customers.hasMany(db.rentals, { foreignKey: { name: "customerId", allowNull: false }, onDelete: "RESTRICT" });
+  db.rentals.belongsTo(db.customers, { foreignKey: { name: "customerId", allowNull: false } });
+  db.tariffs.hasMany(db.rentals, { foreignKey: { name: "tariffId", allowNull: false }, onDelete: "RESTRICT" });
+  db.rentals.belongsTo(db.tariffs, { foreignKey: { name: "tariffId", allowNull: false } });
 };
