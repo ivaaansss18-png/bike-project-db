@@ -22,6 +22,8 @@ db.sequelize.sync()
 app.get("/", (req, res) => {
   res.json({ message: "Welcome to bike-app application." });
 });
+// routes
+require("./app/routes/bikecategory.routes.js")(app);
 // set port, listen for requests
 const PORT = process.env.NODE_DOCKER_PORT || 8080;
 app.listen(PORT, () => {
