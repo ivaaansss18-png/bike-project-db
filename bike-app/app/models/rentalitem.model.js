@@ -6,7 +6,7 @@ module.exports = (sequelize, Sequelize) => {
       validate: { min: 1 }
     }
   }, {
-    indexes: [{ unique: true, fields: ["rentalId", "bikeId"] }]
+    indexes: [{ unique: true, fields: ["rental_id", "bike_id"] }]
   });
   return RentalItem;
 };
